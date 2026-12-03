@@ -1,4 +1,4 @@
-const CACHE_NAME = "cartera-servicios-v7-azul";
+const CACHE_NAME = "cartera-servicios-v8-azul";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key.startsWith("cartera-servicios-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
 });
