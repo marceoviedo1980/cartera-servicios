@@ -1,4 +1,4 @@
-const CACHE_NAME = "cartera-servicios-v9-azul";
+const CACHE_NAME = "cartera-servicios-v10-azul";
 const APP_SHELL = [
   "./",
   "./index.html",
