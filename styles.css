@@ -442,3 +442,70 @@ input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
   display: none;
 }
+
+body.is-offline {
+  overflow: hidden;
+}
+
+.offline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.offline-overlay[hidden] {
+  display: none;
+}
+
+.offline-card {
+  width: min(440px, 100%);
+  padding: 30px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.offline-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: var(--blue);
+}
+
+.offline-card h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: var(--text);
+}
+
+.offline-card p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.offline-button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.offline-button:hover {
+  background: var(--blue-dark);
+}
+
+.offline-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
