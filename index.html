@@ -92,6 +92,15 @@
     <section id="results" class="results" aria-label="Resultados"></section>
   </main>
 
+  <div id="offlineOverlay" class="offline-overlay" role="alertdialog" aria-modal="true" aria-labelledby="offlineTitle" hidden>
+    <div class="offline-card">
+      <div class="offline-icon" aria-hidden="true">⚠</div>
+      <h2 id="offlineTitle">Sin conexión a internet</h2>
+      <p id="offlineMessage">Esta aplicación requiere conexión a internet para funcionar. Conéctate a una red y vuelve a intentarlo.</p>
+      <button id="offlineRetry" class="offline-button" type="button">Reintentar conexión</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
