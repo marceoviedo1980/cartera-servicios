@@ -361,12 +361,34 @@ function applyTheme(theme) {
   localStorage.setItem(THEME_KEY, theme);
 }
 
+let swRegistration = null;
+let isReloadingForSw = false;
+
+function checkForServiceWorkerUpdate() {
+  if (swRegistration) {
+    swRegistration.update().catch(() => {});
+  }
+}
+
 function registerServiceWorker() {
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch((error) => {
+  if (!("serviceWorker" in navigator)) return;
+
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || isReloadingForSw) return;
+    isReloadingForSw = true;
+    window.location.reload();
+  });
+
+  navigator.serviceWorker
+    .register("sw.js", { updateViaCache: "none" })
+    .then((registration) => {
+      swRegistration = registration;
+      checkForServiceWorkerUpdate();
+    })
+    .catch((error) => {
       console.warn("No se pudo registrar el service worker", error);
     });
-  }
 }
 
 elements.form.addEventListener("submit", (event) => {
@@ -406,11 +428,13 @@ window.addEventListener("offline", () => {
 });
 
 window.addEventListener("online", () => {
+  checkForServiceWorkerUpdate();
   handleConnectionChange();
 });
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) {
+    checkForServiceWorkerUpdate();
     handleConnectionChange();
   }
 });
