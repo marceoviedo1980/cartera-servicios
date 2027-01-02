@@ -1,4 +1,4 @@
-const CACHE_NAME = "cartera-servicios-v12-online-only";
+const CACHE_NAME = "cartera-servicios-v13-online-only";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
